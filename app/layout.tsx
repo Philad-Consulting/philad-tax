@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
+import localFont from "next/font/local";
 
 import { MotionProvider } from "@/components/motion-provider";
 import { HERO, SERVICES } from "@/lib/content";
@@ -7,15 +7,20 @@ import { ADDRESS, CONTACT_EMAIL, SITE_NAME, SITE_URL } from "@/lib/config";
 
 import "./globals.css";
 
-const sourceSans = Source_Sans_3({
-  subsets: ["latin"],
+// The fonts are served from the repo. Downloading them from Google at build time broke production
+// builds once Google stopped giving next/font file links it recognises. Each is a variable font
+// covering every weight from 200 to 900.
+const sourceSans = localFont({
+  src: "./fonts/source-sans-3-latin.woff2",
   variable: "--font-source-sans",
+  weight: "200 900",
   display: "swap",
 });
 
-const sourceSerif = Source_Serif_4({
-  subsets: ["latin"],
+const sourceSerif = localFont({
+  src: "./fonts/source-serif-4-latin.woff2",
   variable: "--font-source-serif",
+  weight: "200 900",
   display: "swap",
 });
 
